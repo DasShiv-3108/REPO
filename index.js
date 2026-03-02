@@ -4,7 +4,6 @@ import simpleGit from "simple-git";
 
 const path = "./data.json";
 
-// ✏️ YAHAN APNI DATES AUR COMMITS DAALO
 const DATES = [
   { date: "2026-02-09", commits: 5 },
   { date: "2026-02-10", commits: 1 },
@@ -24,13 +23,14 @@ const DATES = [
   { date: "2026-02-27", commits: 7 },
   { date: "2026-02-28", commits: 8 },
   { date: "2026-03-01", commits: 6 },
-  // aur dates add karte jao...
 ];
 
 const makeCommits = (n, date, callback) => {
   if (n === 0) return callback();
 
-  const data = { date: date };
+  // ✅ FIX: har commit unique hoga counter ki wajah se
+  const data = { date: date, count: n };
+
   console.log(`Committing ${n} -> Date: ${date}`);
 
   jsonfile.writeFile(path, data, () => {
@@ -42,14 +42,14 @@ const makeCommits = (n, date, callback) => {
 
 const processAllDates = (index) => {
   if (index === DATES.length) {
-    console.log("✅ Saare commits ho gaye! Pushing...");
+    console.log("Saare commits ho gaye! Pushing...");
     return simpleGit().push();
   }
 
   const { date, commits } = DATES[index];
   const formattedDate = moment(date, "YYYY-MM-DD").format();
 
-  console.log(`\n📅 Date: ${date} -> ${commits} commits shuru...`);
+  console.log(`Date: ${date} -> ${commits} commits shuru...`);
   makeCommits(commits, formattedDate, () => processAllDates(index + 1));
 };
 
