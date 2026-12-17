@@ -11,9 +11,17 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "jsonfile": "^6.1.0",
-    "moment": "^2.30.1",
+    "jsonfile": "^6.2.1",
+    "moment": "^2.31.0",
     "random": "^4.1.0",
-    "simple-git": "^3.25.0"
-  }
+    "simple-git": "^4.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DasShiv-3108/REPO.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DasShiv-3108/REPO/issues"
+  },
+  "homepage": "https://github.com/DasShiv-3108/REPO#readme"
 }
